@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Impact | Queen of Action</title>
+    <style>
+        :root {
+            --primary: #ff007f; 
+            --secondary: #00f2ff;
+            --bg: #050505;
+            --gold: #ffd700;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Impact', sans-serif; }
+        body { background-color: var(--bg); color: white; overflow-x: hidden; transition: opacity 1s; }
+        
+        /* Fade out class for transition */
+        .fade-out { opacity: 0; pointer-events: none; }
+
+        /* --- 1. THE COUNTDOWN & EXPLOSION --- */
+        .hero {
+            height: 100vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+            background: radial-gradient(circle, #111 0%, #000 100%);
+        }
+
+        #timer {
+            font-size: clamp(6rem, 25vw, 15rem);
+            color: var(--secondary);
+            text-shadow: 0 0 50px var(--secondary);
+        }
+
+        .glitch {
+            font-size: clamp(3rem, 10vw, 6rem);
+            color: var(--primary);
+            text-transform: uppercase;
+            animation: glitch-anim 0.2s infinite;
+            display: none;
+        }
+
+        @keyframes glitch-anim {
+            0% { transform: translate(0); text-shadow: -2px 0 var(--secondary); }
+            50% { transform: translate(-2px, 2px); text-shadow: 2px -2px var(--primary); }
+            100% { transform: translate(2px, -2px); text-shadow: -2px 2px var(--secondary); }
+        }
+
+        /* --- 2. CATEGORY SELECTION --- */
+        .section { padding: 80px 20px; max-width: 1200px; margin: auto; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+
+        .card {
+            height: 450px; border-radius: 20px; overflow: hidden;
+            position: relative; cursor: pointer; border: 2px solid #222;
+            transition: 0.5s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+
+        .card:hover { transform: scale(1.02); border-color: var(--primary); box-shadow: 0 0 40px rgba(255,0,127,0.3); }
+        .card img { width: 100%; height: 100%; object-fit: cover; opacity: 0.7; }
+        .card-title { position: absolute; bottom: 30px; left: 30px; font-size: 2.5rem; text-shadow: 2px 2px 10px black; }
+
+        /* --- 3. THE DRAMATIC CINEMA SLIDER --- */
+        .slider-overlay {
+            position: fixed; inset: 0; background: black;
+            display: none; z-index: 2000; justify-content: center; align-items: center;
+        }
+
+        .slide-container { width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; position: relative; }
+        
+        .active-slide {
+            max-width: 90%; max-height: 80%;
+            object-fit: contain;
+            animation: zoomReveal 1s ease-out forwards;
+        }
+
+        @keyframes zoomReveal {
+            0% { transform: scale(0.8); opacity: 0; filter: blur(10px); }
+            100% { transform: scale(1); opacity: 1; filter: blur(0); }
+        }
+
+        .nav-btn {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            background: rgba(255,255,255,0.1); border: none; color: white;
+            font-size: 3rem; padding: 20px; cursor: pointer; border-radius: 50%;
+            z-index: 2100;
+        }
+        .nav-btn:hover { background: var(--primary); }
+        .prev { left: 30px; }
+        .next { right: 30px; }
+
+        .close-cinema {
+            position: absolute; top: 30px; right: 40px;
+            font-size: 4rem; color: var(--secondary); cursor: pointer; z-index: 2100;
+        }
+
+        /* --- 4. THE GIFT BUTTON (FOOTER) --- */
+        .gift-section {
+            padding: 100px 20px;
+            text-align: center;
+            background: linear-gradient(to top, #1a000d, transparent);
+        }
+
+        .gift-btn {
+            background: var(--gold);
+            color: black;
+            padding: 20px 50px;
+            font-size: 1.5rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 30px var(--gold);
+            transition: 0.4s;
+            text-transform: uppercase;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 20px var(--gold); }
+            50% { transform: scale(1.1); box-shadow: 0 0 50px var(--gold); }
+            100% { transform: scale(1); box-shadow: 0 0 20px var(--gold); }
+        }
+
+        .gift-btn:hover {
+            background: white;
+            transform: scale(1.2) rotate(3deg);
+        }
+
+        footer { text-align: center; padding-bottom: 40px; opacity: 0.4; font-family: sans-serif; }
+
+    </style>
+</head>
+<body>
+
+    <audio id="sound-rev" src="https://www.orangefreesounds.com/wp-content/uploads/2020/09/Motorcycle-revving-sound.mp3"></audio>
+    <audio id="sound-punch" src="https://www.fesliyanstudios.com/play-mp3/612"></audio>
+    <audio id="sound-gym" src="https://www.fesliyanstudios.com/play-mp3/556"></audio>
+
+    <section class="hero" id="hero">
+        <div id="countdown-wrap">
+            <h2 style="letter-spacing: 10px; opacity: 0.5;">PREPARE FOR IMPACT...</h2>
+            <div id="timer">3</div>
+        </div>
+        <div id="glitch-title" class="glitch">HAPPY BIRTHDAY QUEEN</div>
+        <div id="age-reveal" style="display:none; margin-top: 20px;">
+            <h1 style="font-size: 4rem;">LEVEL <span id="age">24</span> UNLOCKED</h1>
+            <p style="color: var(--secondary); letter-spacing: 5px;">STRENGTH • SPEED • POWER</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="grid">
+            <div class="card" onclick="startCinema('moto')">
+                <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=800" alt="Moto">
+                <div class="card-title">THE RIDE 🏍️</div>
+            </div>
+            <div class="card" onclick="startCinema('mma')">
+                <img src="https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=800" alt="MMA">
+                <div class="card-title">THE FIGHT 🥊</div>
+            </div>
+            <div class="card" onclick="startCinema('gym')">
+                <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800" alt="Gym">
+                <div class="card-title">THE GRIND 🏋️‍♀️</div>
+            </div>
+        </div>
+    </section>
+
+    <div class="gift-section">
+        <h3 style="margin-bottom: 20px; color: var(--secondary);">WAIT... THERE IS ONE MORE THING</h3>
+        <button class="gift-btn" onclick="goToGift()">🎁 OPEN YOUR GIFT</button>
+    </div>
+
+    <div id="cinema" class="slider-overlay">
+        <span class="close-cinema" onclick="closeCinema()">&times;</span>
+        <button class="nav-btn prev" onclick="changeSlide(-1)">&#10094;</button>
+        <div class="slide-container">
+            <img id="active-img" class="active-slide" src="" alt="Gallery">
+        </div>
+        <button class="nav-btn next" onclick="changeSlide(1)">&#10095;</button>
+    </div>
+
+    <footer>
+        <p>© 2026 | Made for a Legend</p>
+    </footer>
+
+    <script>
+        const AGE = "24"; 
+        
+        // --- 1. COUNTDOWN ---
+        let count = 3;
+        const countdownInterval = setInterval(() => {
+            count--;
+            if(count > 0) {
+                document.getElementById('timer').innerText = count;
+            } else {
+                clearInterval(countdownInterval);
+                finishCountdown();
+            }
+        }, 1000);
+
+        function finishCountdown() {
+            document.getElementById('sound-punch').play();
+            document.getElementById('countdown-wrap').style.display = 'none';
+            document.getElementById('glitch-title').style.display = 'block';
+            document.getElementById('age-reveal').style.display = 'block';
+            document.getElementById('age').innerText = AGE;
+        }
+
+        // --- 2. CINEMA ---
+        const photoData = {
+            moto: ["https://picsum.photos/seed/m1/1200/800", "https://picsum.photos/seed/m2/1200/800", "https://picsum.photos/seed/m3/1200/800"],
+            mma: ["https://picsum.photos/seed/f1/1200/800", "https://picsum.photos/seed/f2/1200/800", "https://picsum.photos/seed/f3/1200/800"],
+            gym: ["https://picsum.photos/seed/g1/1200/800", "https://picsum.photos/seed/g2/1200/800", "https://picsum.photos/seed/g3/1200/800"]
+        };
+
+        let currentCategory = [];
+        let slideIndex = 0;
+
+        function startCinema(cat) {
+            if(cat === 'moto') document.getElementById('sound-rev').play();
+            currentCategory = photoData[cat];
+            slideIndex = 0;
+            updateSlide();
+            document.getElementById('cinema').style.display = 'flex';
+        }
+
+        function updateSlide() {
+            const img = document.getElementById('active-img');
+            img.src = currentCategory[slideIndex];
+        }
+
+        function changeSlide(n) {
+            slideIndex = (slideIndex + n + currentCategory.length) % currentCategory.length;
+            updateSlide();
+        }
+
+        function closeCinema() {
+            document.getElementById('cinema').style.display = 'none';
+        }
+
+        // --- 3. GIFT NAVIGATION ---
+        function goToGift() {
+            // Add a cool fade-out effect
+            document.body.classList.add('fade-out');
+            
+            // Wait for animation, then redirect
+            setTimeout(() => {
+                window.location.href = "portfolio.html"; // This will be our second page
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
